@@ -262,7 +262,49 @@ export const pageViews = pgTable("page_views", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ─────────────────── Site settings (editable global text) ─────────────────── */
+
+export const siteSettings = pgTable("site_settings", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  // Brand
+  logoUrl: text("logo_url"),
+  siteName: varchar("site_name", { length: 200 }),
+  shortName: varchar("short_name", { length: 100 }),
+  org: varchar("org", { length: 300 }),
+  parent: varchar("parent", { length: 300 }),
+  tagline: text("tagline"),
+  // Contact
+  email: varchar("email", { length: 255 }),
+  phone: varchar("phone", { length: 80 }),
+  addressLine1: varchar("address_line1", { length: 260 }),
+  addressLine2: varchar("address_line2", { length: 260 }),
+  addressCity: varchar("address_city", { length: 200 }),
+  mapLabel: varchar("map_label", { length: 160 }),
+  // Hero
+  heroEyebrow: varchar("hero_eyebrow", { length: 200 }),
+  heroLine1: varchar("hero_line1", { length: 120 }),
+  heroLine2: varchar("hero_line2", { length: 120 }),
+  heroLine3: varchar("hero_line3", { length: 120 }),
+  heroSubtitle: text("hero_subtitle"),
+  heroCtaPrimary: varchar("hero_cta_primary", { length: 80 }),
+  heroCtaPrimaryHref: varchar("hero_cta_primary_href", { length: 200 }),
+  heroCtaSecondary: varchar("hero_cta_secondary", { length: 80 }),
+  heroCtaSecondaryHref: varchar("hero_cta_secondary_href", { length: 200 }),
+  // Newsletter
+  newsletterTitle: text("newsletter_title"),
+  newsletterSubtitle: text("newsletter_subtitle"),
+  // Footer + socials
+  footerTagline: text("footer_tagline"),
+  twitterUrl: text("twitter_url"),
+  linkedinUrl: text("linkedin_url"),
+  youtubeUrl: text("youtube_url"),
+  githubUrl: text("github_url"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /* ─────────────────────────── Inferred types ─────────────────────────── */
+
+export type SiteSettings = typeof siteSettings.$inferSelect;
 
 export type User = typeof users.$inferSelect;
 export type NewsPost = typeof newsPosts.$inferSelect;

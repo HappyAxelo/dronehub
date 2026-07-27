@@ -15,6 +15,7 @@ import {
   Inbox,
   Handshake,
   Images,
+  Settings,
   LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ const nav = [
   { href: "/admin/partners", label: "Partners", icon: Handshake },
   { href: "/admin/subscribers", label: "Subscribers", icon: Mail },
   { href: "/admin/messages", label: "Inbox", icon: Inbox },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function Sidebar({ user }: { user: { name?: string | null; role: string } }) {

@@ -8,6 +8,7 @@ import {
   trainingPrograms,
   faculty,
   publications,
+  partners,
 } from "@/db/schema";
 
 /**
@@ -107,6 +108,14 @@ export async function getFaculty() {
       .select()
       .from(faculty)
       .orderBy(asc(faculty.sortOrder));
+  } catch {
+    return [];
+  }
+}
+
+export async function getPartners() {
+  try {
+    return await db.select().from(partners).orderBy(asc(partners.sortOrder));
   } catch {
     return [];
   }

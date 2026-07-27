@@ -3,7 +3,9 @@ import { MapPin, Mail, Phone, Navigation } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/contact-form";
-import { site } from "@/content/site";
+import { getSiteSettings } from "@/lib/settings";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
     "Get in touch with the Drone Knowledge & Skills Hub — ACEIoT, University of Rwanda.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
   return (
     <>
       <PageHero
@@ -32,19 +35,19 @@ export default function ContactPage() {
             <div className="space-y-6">
               <div className="space-y-5 rounded-3xl border border-slate-200/70 bg-white p-8 dark:border-white/10 dark:bg-white/[0.03]">
                 <InfoRow icon={MapPin} title="Location">
-                  {site.location.line1}
+                  {settings.addressLine1}
                   <br />
-                  {site.location.line2}
+                  {settings.addressLine2}
                   <br />
-                  {site.location.city}
+                  {settings.addressCity}
                 </InfoRow>
                 <InfoRow icon={Mail} title="Email">
-                  <a href={`mailto:${site.email}`} className="hover:text-deepblue-500">
-                    {site.email}
+                  <a href={`mailto:${settings.email}`} className="hover:text-deepblue-500">
+                    {settings.email}
                   </a>
                 </InfoRow>
                 <InfoRow icon={Phone} title="Phone">
-                  {site.phone}
+                  {settings.phone}
                 </InfoRow>
               </div>
 
@@ -66,8 +69,10 @@ export default function ContactPage() {
                       <Navigation className="h-6 w-6" />
                     </span>
                   </span>
-                  <p className="mt-4 font-display font-semibold text-white">Kigali, Rwanda</p>
-                  <p className="text-xs text-slate-300">University of Rwanda · CST</p>
+                  <p className="mt-4 font-display font-semibold text-white">
+                    {settings.mapLabel}
+                  </p>
+                  <p className="text-xs text-slate-300">{settings.parent}</p>
                 </div>
               </div>
             </div>

@@ -1,8 +1,17 @@
 import Link from "next/link";
-import { footerNav, site } from "@/content/site";
+import { footerNav } from "@/content/site";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { Logo } from "@/components/logo";
+import type { Settings } from "@/lib/settings";
 
-export function SiteFooter() {
+export function SiteFooter({ settings }: { settings: Settings }) {
+  const socials = [
+    { label: "X / Twitter", href: settings.twitterUrl },
+    { label: "LinkedIn", href: settings.linkedinUrl },
+    { label: "YouTube", href: settings.youtubeUrl },
+    { label: "GitHub", href: settings.githubUrl },
+  ].filter((s) => s.href);
+
   return (
     <footer className="relative overflow-hidden bg-navy-deep text-slate-300">
       {/* Newsletter band */}
@@ -12,13 +21,10 @@ export function SiteFooter() {
           <div>
             <p className="eyebrow mb-4">Stay in the loop</p>
             <h2 className="font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
-              Research, missions & training —
-              <br />
-              <span className="text-gradient">delivered to your inbox.</span>
+              {settings.newsletterTitle}
             </h2>
             <p className="mt-4 max-w-md text-sm text-slate-400">
-              Join researchers, students and partners across Africa. No noise —
-              just breakthroughs from the Hub.
+              {settings.newsletterSubtitle}
             </p>
           </div>
           <NewsletterForm />
@@ -29,28 +35,24 @@ export function SiteFooter() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-deepblue-500 to-deepblue-800 text-white shadow-glow">
-              <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-                <rect x="9.5" y="9.5" width="5" height="5" rx="1.4" fill="currentColor" />
-                <circle cx="5" cy="5" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-                <circle cx="19" cy="5" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-                <circle cx="5" cy="19" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-                <circle cx="19" cy="19" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-glow">
+              <Logo src={settings.logoUrl} className="h-full w-full" />
             </span>
             <div className="leading-tight">
-              <p className="font-display font-bold text-white">{site.shortName}</p>
+              <p className="font-display font-bold text-white">{settings.shortName}</p>
               <p className="text-xs text-slate-500">ACEIoT · University of Rwanda</p>
             </div>
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-400">
-            {site.tagline}
+            {settings.footerTagline}
           </p>
           <div className="mt-6 space-y-1 text-sm text-slate-400">
-            <p>{site.location.line1}</p>
-            <p>{site.location.line2}</p>
-            <p>{site.location.city}</p>
-            <p className="pt-2 text-deepblue-300">{site.email}</p>
+            <p>{settings.addressLine1}</p>
+            <p>{settings.addressLine2}</p>
+            <p>{settings.addressCity}</p>
+            <a href={`mailto:${settings.email}`} className="block pt-2 text-deepblue-300 hover:underline">
+              {settings.email}
+            </a>
           </div>
         </div>
 
@@ -78,10 +80,10 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-slate-500 md:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.org}. All rights reserved.
+            © {new Date().getFullYear()} {settings.org}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            {site.socials.map((s) => (
+            {socials.map((s) => (
               <a
                 key={s.label}
                 href={s.href}

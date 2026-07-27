@@ -5,7 +5,27 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, ChevronDown, Play } from "lucide-react";
 
-export function Hero() {
+export function Hero({
+  eyebrow,
+  line1,
+  line2,
+  line3,
+  subtitle,
+  ctaPrimary,
+  ctaPrimaryHref,
+  ctaSecondary,
+  ctaSecondaryHref,
+}: {
+  eyebrow: string;
+  line1: string;
+  line2: string;
+  line3: string;
+  subtitle: string;
+  ctaPrimary: string;
+  ctaPrimaryHref: string;
+  ctaSecondary: string;
+  ctaSecondaryHref: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -41,11 +61,11 @@ export function Hero() {
           className="eyebrow mb-6 text-deepblue-300"
         >
           <span className="h-px w-8 bg-deepblue-400" />
-          ACEIoT · University of Rwanda
+          {eyebrow}
         </motion.p>
 
         <h1 className="max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-8xl">
-          {["Drone Research.", "Innovation.", "The Future."].map((line, i) => (
+          {[line1, line2, line3].map((line, i) => (
             <motion.span
               key={line}
               initial={{ opacity: 0, y: 40 }}
@@ -68,8 +88,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="mt-8 max-w-xl text-lg text-slate-300"
         >
-          Africa&apos;s leading university hub for drone research, training and
-          autonomous systems.
+          {subtitle}
         </motion.p>
 
         <motion.div
@@ -78,13 +97,13 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.75 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
-          <Link href="/research" className="btn-primary group">
-            Explore Research
+          <Link href={ctaPrimaryHref} className="btn-primary group">
+            {ctaPrimary}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <Link href="/fleet" className="btn-ghost group">
+          <Link href={ctaSecondaryHref} className="btn-ghost group">
             <Play className="h-4 w-4" />
-            View the Fleet
+            {ctaSecondary}
           </Link>
         </motion.div>
       </motion.div>

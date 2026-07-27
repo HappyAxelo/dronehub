@@ -4,16 +4,32 @@ import { Impact } from "@/components/sections/impact";
 import { Achievements } from "@/components/sections/achievements";
 import { TrainingCta } from "@/components/sections/training-cta";
 import { Partners } from "@/components/sections/partners";
+import { getSiteSettings } from "@/lib/settings";
+import { getPartners } from "@/lib/queries";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [settings, partners] = await Promise.all([getSiteSettings(), getPartners()]);
+
   return (
     <>
-      <Hero />
+      <Hero
+        eyebrow={settings.heroEyebrow}
+        line1={settings.heroLine1}
+        line2={settings.heroLine2}
+        line3={settings.heroLine3}
+        subtitle={settings.heroSubtitle}
+        ctaPrimary={settings.heroCtaPrimary}
+        ctaPrimaryHref={settings.heroCtaPrimaryHref}
+        ctaSecondary={settings.heroCtaSecondary}
+        ctaSecondaryHref={settings.heroCtaSecondaryHref}
+      />
       <FeaturedTech />
       <Impact />
       <Achievements />
       <TrainingCta />
-      <Partners />
+      <Partners partners={partners} />
     </>
   );
 }

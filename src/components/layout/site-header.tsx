@@ -6,9 +6,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { primaryNav } from "@/content/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({
+  logoUrl,
+  shortName,
+}: {
+  logoUrl: string | null;
+  shortName: string;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -30,13 +37,12 @@ export function SiteHeader() {
     >
       <div className="container-x flex h-[72px] items-center justify-between">
         <Link href="/" className="group flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center">
-            <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-deepblue-500 to-deepblue-800 shadow-glow" />
-            <DroneMark className="relative h-5 w-5 text-white" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5 shadow-glow transition-transform group-hover:scale-105">
+            <Logo src={logoUrl} className="h-full w-full" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-sm font-bold tracking-tight text-white">
-              Drone Hub
+              {shortName}
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">
               ACEIoT · UR
@@ -114,20 +120,3 @@ export function SiteHeader() {
   );
 }
 
-function DroneMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className}>
-      <circle cx="5" cy="5" r="2.4" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="19" cy="5" r="2.4" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="5" cy="19" r="2.4" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="19" cy="19" r="2.4" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M7 7l3.2 3.2M17 7l-3.2 3.2M7 17l3.2-3.2M17 17l-3.2-3.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <rect x="9.5" y="9.5" width="5" height="5" rx="1.4" fill="currentColor" />
-    </svg>
-  );
-}
