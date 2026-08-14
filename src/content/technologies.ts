@@ -15,12 +15,12 @@ export interface Technology {
  */
 export const technologies: Technology[] = [
   {
-    slug: "mavic-3-enterprise",
-    title: "DJI Mavic 3 Enterprise",
-    category: "Survey & Mapping",
+    slug: "fixed-wing-uav",
+    title: "Fixed-Wing UAV",
+    category: "Long-Endurance",
     image:
-      "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-    gradient: "from-deepblue-800 via-deepblue-700 to-deepblue-950",
+      "https://v37v62t6ed.ufs.sh/f/bWeMGjlE4vfOYAhP2Gy1IHPQl6MULRu4bvECWmKwNDsAJB7r",
+    gradient: "from-deepblue-700 via-deepblue-800 to-deepblue-950",
     accent: "#1E88E5",
   },
   {
@@ -33,12 +33,12 @@ export const technologies: Technology[] = [
     accent: "#ff7a45",
   },
   {
-    slug: "fixed-wing-uav",
-    title: "Fixed-Wing UAV",
-    category: "Long-Endurance",
+    slug: "mavic-3-enterprise",
+    title: "DJI Mavic 3 Enterprise",
+    category: "Survey & Mapping",
     image:
-      "https://v37v62t6ed.ufs.sh/f/bWeMGjlE4vfOYAhP2Gy1IHPQl6MULRu4bvECWmKwNDsAJB7r",
-    gradient: "from-deepblue-700 via-deepblue-800 to-deepblue-950",
+      "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
+    gradient: "from-deepblue-800 via-deepblue-700 to-deepblue-950",
     accent: "#1E88E5",
   },
   {

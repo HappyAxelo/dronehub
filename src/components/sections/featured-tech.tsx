@@ -51,10 +51,16 @@ export function FeaturedTech() {
                   tech.gradient
                 )}
               />
-              {/* Optional real image over the gradient */}
+              {/* Optional real image over the gradient. The big first card
+                  uses `contain` so the full aircraft is always visible. */}
               {tech.image && (
                 <div
-                  className="absolute inset-0 bg-cover bg-center opacity-70 mix-blend-luminosity transition-all duration-700 group-hover:scale-110 group-hover:opacity-90"
+                  className={cn(
+                    "absolute inset-0 bg-center transition-all duration-700 group-hover:scale-105",
+                    i === 0
+                      ? "bg-contain bg-no-repeat"
+                      : "bg-cover opacity-70 mix-blend-luminosity group-hover:scale-110 group-hover:opacity-90"
+                  )}
                   style={{ backgroundImage: `url(${tech.image})` }}
                 />
               )}
