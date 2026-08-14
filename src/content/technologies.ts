@@ -37,7 +37,7 @@ export const technologies: Technology[] = [
     title: "Fixed-Wing UAV",
     category: "Long-Endurance",
     image:
-      "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1200&q=80",
+      "https://v37v62t6ed.ufs.sh/f/bWeMGjlE4vfOYAhP2Gy1IHPQl6MULRu4bvECWmKwNDsAJB7r",
     gradient: "from-deepblue-700 via-deepblue-800 to-deepblue-950",
     accent: "#1E88E5",
   },
