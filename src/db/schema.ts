@@ -273,6 +273,10 @@ export const siteSettings = pgTable("site_settings", {
   org: varchar("org", { length: 300 }),
   parent: varchar("parent", { length: 300 }),
   tagline: text("tagline"),
+  // About / Mission / Vision
+  aboutIntro: text("about_intro"),
+  mission: text("mission"),
+  vision: text("vision"),
   // Contact
   email: varchar("email", { length: 255 }),
   phone: varchar("phone", { length: 80 }),

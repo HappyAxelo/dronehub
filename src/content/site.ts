@@ -22,6 +22,7 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const primaryNav: NavItem[] = [
+  { label: "About", href: "/about" },
   { label: "Research", href: "/research" },
   { label: "Fleet", href: "/fleet" },
   { label: "Training", href: "/training" },
@@ -35,6 +36,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Explore",
     items: [
+      { label: "About the Hub", href: "/about" },
       { label: "Research & Innovation", href: "/research" },
       { label: "Drone Fleet", href: "/fleet" },
       { label: "Training Programs", href: "/training" },

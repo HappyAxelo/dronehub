@@ -49,6 +49,18 @@ export function SettingsForm({ row }: { row: SiteSettings | null }) {
         </Field>
       </Group>
 
+      <Group title="About · Mission & Vision">
+        <Field label="About intro" hint="Lead paragraph on the About page.">
+          <Area name="aboutIntro" defaultValue={v("aboutIntro")} rows={3} />
+        </Field>
+        <Field label="Mission">
+          <Area name="mission" defaultValue={v("mission")} rows={3} />
+        </Field>
+        <Field label="Vision">
+          <Area name="vision" defaultValue={v("vision")} rows={3} />
+        </Field>
+      </Group>
+
       <Group title="Contact">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Email">
