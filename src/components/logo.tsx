@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Brand logo. Renders the admin-uploaded image when `src` is provided,
- * otherwise falls back to an on-brand SVG recreation of the drone mark
- * (top-down quadcopter over swooping field arcs, blue gradient).
+ * otherwise the bundled icon at /brand/logo-icon.png (Rwanda outline,
+ * drone, green/yellow/blue field arcs). `LogoMark` is the old SVG mark.
  *
  * Presentational only (no hooks) so it works in server or client components.
  */
@@ -16,11 +16,15 @@ export function Logo({
   className?: string;
   alt?: string;
 }) {
-  if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={cn("object-contain", className)} />;
-  }
-  return <LogoMark className={className} aria-label={alt} />;
+  // Admin-uploaded logo wins; otherwise use the bundled brand icon.
+  // eslint-disable-next-line @next/next/no-img-element
+  return (
+    <img
+      src={src || "/brand/logo-icon.png"}
+      alt={alt}
+      className={cn("object-contain", className)}
+    />
+  );
 }
 
 export function LogoMark({ className, ...props }: React.SVGProps<SVGSVGElement>) {
