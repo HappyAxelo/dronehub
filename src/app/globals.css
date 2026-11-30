@@ -31,6 +31,27 @@
     color: rgb(var(--foreground));
   }
 
+  /* WCAG 2.4.7 / 2.4.11: always-visible keyboard focus indicator */
+  :focus-visible {
+    outline: 3px solid #1e88e5;
+    outline-offset: 2px;
+  }
+
+  /* WCAG 2.3.3 / 2.2.2: respect the OS "reduce motion" setting */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   ::selection {
     @apply bg-deepblue-500/30 text-deepblue-900 dark:text-white;
   }

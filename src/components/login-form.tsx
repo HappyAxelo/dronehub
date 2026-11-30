@@ -20,7 +20,7 @@ export function LoginForm({
   );
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-deep px-6 py-24">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-deep px-6 py-24">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,#0a5cc4_0%,#02040c_70%)]" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[50vh] w-[50vw] -translate-x-1/2 rounded-full bg-deepblue-500/20 blur-[120px]" />
 
@@ -44,7 +44,7 @@ export function LoginForm({
               required
               autoComplete="email"
               placeholder="admin@dronehub.ur.ac.rw"
-              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400"
             />
           </div>
 
@@ -58,7 +58,7 @@ export function LoginForm({
               required
               autoComplete="current-password"
               placeholder="••••••••"
-              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400"
             />
           </div>
 
@@ -70,19 +70,19 @@ export function LoginForm({
 
           <SubmitButton />
 
-          <p className="flex items-center justify-center gap-1.5 pt-2 text-xs text-slate-500">
+          <p className="flex items-center justify-center gap-1.5 pt-2 text-xs text-slate-400">
             <Lock className="h-3 w-3" />
             Authorized personnel only
           </p>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-400">
           <Link href="/" className="transition-colors hover:text-white">
             ← Back to website
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -45,12 +45,12 @@ export function PublicationsBrowser({ items }: { items: PublicationEntry[] }) {
       {/* controls */}
       <div className="mb-10 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search title, author, venue…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-navy placeholder:text-slate-400 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-navy placeholder:text-slate-500 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
           />
         </div>
         <select
@@ -85,7 +85,7 @@ export function PublicationsBrowser({ items }: { items: PublicationEntry[] }) {
                   </span>
                 )}
                 {p.category && (
-                  <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                  <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {p.category}
                   </span>
                 )}
@@ -123,7 +123,7 @@ export function PublicationsBrowser({ items }: { items: PublicationEntry[] }) {
                   </a>
                 )}
                 {p.citation && (
-                  <span className="inline-flex items-center gap-1.5 text-slate-400" title={p.citation}>
+                  <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400" title={p.citation}>
                     <Quote className="h-4 w-4" /> Cite
                   </span>
                 )}

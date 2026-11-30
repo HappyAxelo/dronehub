@@ -65,7 +65,7 @@ export default async function EventsPage() {
               <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
                 No events scheduled yet.
               </p>
-              <p className="mt-2 text-sm text-slate-400">Check back for upcoming sessions.</p>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Check back for upcoming sessions.</p>
             </div>
           ) : (
             <>
@@ -99,7 +99,7 @@ export default async function EventsPage() {
                             )}
                           </div>
                           <div className="p-5">
-                            <p className="text-xs text-slate-400">{fmt(e.startsAt)}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">{fmt(e.startsAt)}</p>
                             <h3 className="mt-1 font-display font-bold text-navy dark:text-white">
                               {e.title}
                             </h3>

@@ -49,7 +49,7 @@ export function NewsCard({ post, index = 0 }: { post: NewsPost; index?: number }
 
         {/* body */}
         <div className="flex flex-1 flex-col p-6">
-          <time className="text-xs font-medium uppercase tracking-wider text-slate-400">
+          <time className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {formatDate(post.publishedAt)}
           </time>
           <h3 className="mt-2 font-display text-lg font-bold leading-snug text-navy transition-colors group-hover:text-deepblue-600 dark:text-white dark:group-hover:text-deepblue-300">

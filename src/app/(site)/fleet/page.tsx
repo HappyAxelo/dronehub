@@ -61,9 +61,9 @@ export default async function FleetPage() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="font-display text-xl font-bold text-navy transition-colors group-hover:text-deepblue-600 dark:text-white dark:group-hover:text-deepblue-300">
+                      <h2 className="font-display text-xl font-bold text-navy transition-colors group-hover:text-deepblue-600 dark:text-white dark:group-hover:text-deepblue-300">
                         {drone.name}
-                      </h3>
+                      </h2>
                       <div className="mt-5 grid grid-cols-3 gap-3 border-t border-slate-200/60 pt-5 dark:border-white/10">
                         <Spec icon={Gauge} label="Payload" value={drone.payload} />
                         <Spec icon={Timer} label="Endurance" value={drone.endurance} />
@@ -93,7 +93,7 @@ function Spec({
   return (
     <div>
       <Icon className="h-4 w-4 text-deepblue-500" />
-      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
         {label}
       </p>
       <p className="text-sm font-semibold text-navy dark:text-white">
@@ -109,7 +109,7 @@ function Empty() {
       <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
         The fleet showcase is being prepared.
       </p>
-      <p className="mt-2 text-sm text-slate-400">Aircraft will appear here soon.</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Aircraft will appear here soon.</p>
     </div>
   );
 }

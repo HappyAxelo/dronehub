@@ -98,7 +98,7 @@ export default async function PeoplePage() {
                               <a
                                 href={`mailto:${person.email}`}
                                 aria-label="Email"
-                                className="text-slate-400 transition-colors hover:text-deepblue-500"
+                                className="text-slate-500 dark:text-slate-400 transition-colors hover:text-deepblue-500"
                               >
                                 <Mail className="h-4 w-4" />
                               </a>
@@ -109,7 +109,7 @@ export default async function PeoplePage() {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="Google Scholar"
-                                className="text-slate-400 transition-colors hover:text-deepblue-500"
+                                className="text-slate-500 dark:text-slate-400 transition-colors hover:text-deepblue-500"
                               >
                                 <GraduationCap className="h-4 w-4" />
                               </a>
@@ -120,7 +120,7 @@ export default async function PeoplePage() {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="LinkedIn"
-                                className="text-slate-400 transition-colors hover:text-deepblue-500"
+                                className="text-slate-500 dark:text-slate-400 transition-colors hover:text-deepblue-500"
                               >
                                 <Linkedin className="h-4 w-4" />
                               </a>
@@ -146,7 +146,7 @@ function Empty() {
       <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
         Team profiles are being added.
       </p>
-      <p className="mt-2 text-sm text-slate-400">Check back soon.</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Check back soon.</p>
     </div>
   );
 }

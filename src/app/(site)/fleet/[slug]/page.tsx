@@ -73,7 +73,7 @@ export default async function DroneDetailPage({
                 className="glass-dark rounded-2xl p-4"
               >
                 <s.icon className="h-5 w-5 text-deepblue-300" />
-                <p className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {s.label}
                 </p>
                 <p className="text-sm font-semibold text-white">{s.value ?? "—"}</p>

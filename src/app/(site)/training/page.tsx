@@ -41,11 +41,11 @@ export default async function TrainingPage() {
                   <div className="group grid gap-6 rounded-[2rem] border border-slate-200/70 bg-white p-8 transition-all hover:shadow-card dark:border-white/10 dark:bg-white/[0.03] md:grid-cols-[1fr_auto] md:items-center">
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-display text-2xl font-bold text-navy dark:text-white">
+                        <h2 className="font-display text-2xl font-bold text-navy dark:text-white">
                           {p.title}
-                        </h3>
+                        </h2>
                         {p.certification && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                             <Award className="h-3.5 w-3.5" /> Certified
                           </span>
                         )}
@@ -133,7 +133,7 @@ function Empty() {
       <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
         Training programs are being scheduled.
       </p>
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
         Use the form below to register your interest.
       </p>
     </div>

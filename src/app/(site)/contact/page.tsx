@@ -103,7 +103,7 @@ function InfoRow({
         <Icon className="h-5 w-5" />
       </span>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
           {title}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

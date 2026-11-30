@@ -9,7 +9,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       onClick={toggle}
-      aria-label="Toggle color theme"
+      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
         "relative flex h-9 w-9 items-center justify-center rounded-full border border-current/10 text-current/70 transition-colors hover:text-deepblue-500",
         className

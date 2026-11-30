@@ -120,7 +120,7 @@ export default async function NewsPage({
                           Read the story
                         </span>
                         <ArrowRight className="h-4 w-4 text-deepblue-600 transition-transform group-hover:translate-x-1 dark:text-deepblue-300" />
-                        <span className="text-slate-400">
+                        <span className="text-slate-500 dark:text-slate-400">
                           {formatDate(featured.publishedAt)}
                         </span>
                       </div>
@@ -153,7 +153,7 @@ function EmptyNews({ filtered = false }: { filtered?: boolean }) {
       <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
         {filtered ? "No articles in this category yet." : "No published articles yet."}
       </p>
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
         Check back soon — or publish one from the admin console.
       </p>
     </div>

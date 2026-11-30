@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const statusStyles: Record<string, string> = {
-  active: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
-  planned: "bg-amber-500/15 text-amber-600 dark:text-amber-300",
-  completed: "bg-slate-500/15 text-slate-500 dark:text-slate-300",
+  active: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  planned: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  completed: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
 };
 
 export default async function ResearchPage() {
@@ -59,15 +59,15 @@ export default async function ResearchPage() {
                         {p.status}
                       </span>
                       {p.featured && (
-                        <span className="text-xs font-semibold uppercase tracking-wider text-deepblue-500">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-deepblue-600 dark:text-deepblue-300">
                           Featured
                         </span>
                       )}
                     </div>
 
-                    <h3 className="relative mt-5 font-display text-2xl font-bold leading-tight text-navy transition-colors group-hover:text-deepblue-600 dark:text-white dark:group-hover:text-deepblue-300">
+                    <h2 className="relative mt-5 font-display text-2xl font-bold leading-tight text-navy transition-colors group-hover:text-deepblue-600 dark:text-white dark:group-hover:text-deepblue-300">
                       {p.title}
-                    </h3>
+                    </h2>
                     {p.summary && (
                       <p className="relative mt-3 flex-1 text-slate-500 dark:text-slate-400">
                         {p.summary}
@@ -108,7 +108,7 @@ function Empty() {
       <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
         Research projects are being published.
       </p>
-      <p className="mt-2 text-sm text-slate-400">Check back soon.</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Check back soon.</p>
     </div>
   );
 }

@@ -4,12 +4,18 @@ import { useState } from "react";
 import { Check, Send } from "lucide-react";
 import { submitApplication } from "@/app/actions/public";
 
+const labelCls = "mb-1.5 block text-sm font-medium text-slate-200";
+
 const inputCls =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400";
+  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-deepblue-400 focus:outline-none focus:ring-1 focus:ring-deepblue-400";
 
 type Status = "idle" | "loading" | "done" | "error";
 
-export function ApplyForm({ programs }: { programs: { slug: string; title: string }[] }) {
+export function ApplyForm({
+  programs,
+}: {
+  programs: { slug: string; title: string }[];
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -52,26 +58,85 @@ export function ApplyForm({ programs }: { programs: { slug: string; title: strin
   return (
     <form onSubmit={onSubmit} className="glass-dark space-y-4 rounded-3xl p-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <input name="name" required placeholder="Full name" className={inputCls} />
-        <input name="email" type="email" required placeholder="Email" className={inputCls} />
+        <div>
+          <label htmlFor="apply-name" className={labelCls}>
+            Full name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="apply-name"
+            name="name"
+            autoComplete="name"
+            required
+            placeholder="Full name"
+            className={inputCls}
+          />
+        </div>
+        <div>
+          <label htmlFor="apply-email" className={labelCls}>
+            Email <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="apply-email"
+            name="email"
+            autoComplete="email"
+            type="email"
+            required
+            placeholder="Email"
+            className={inputCls}
+          />
+        </div>
       </div>
-      <input name="organization" placeholder="Organization (optional)" className={inputCls} />
-      <select name="programSlug" defaultValue="" className={inputCls}>
-        <option value="" className="bg-navy-deep">Select a program (optional)</option>
-        {programs.map((p) => (
-          <option key={p.slug} value={p.slug} className="bg-navy-deep">
-            {p.title}
+      <div>
+        <label htmlFor="apply-organization" className={labelCls}>
+          Organization (optional)
+        </label>
+        <input
+          id="apply-organization"
+          name="organization"
+          autoComplete="organization"
+          placeholder="Organization (optional)"
+          className={inputCls}
+        />
+      </div>
+      <div>
+        <label htmlFor="apply-programSlug" className={labelCls}>
+          Program (optional)
+        </label>
+        <select
+          id="apply-programSlug"
+          name="programSlug"
+          defaultValue=""
+          className={inputCls}
+        >
+          <option value="" className="bg-navy-deep">
+            Select a program (optional)
           </option>
-        ))}
-      </select>
-      <textarea
-        name="message"
-        rows={4}
-        placeholder="Tell us about your goals (optional)"
-        className={inputCls}
-      />
+          {programs.map((p) => (
+            <option key={p.slug} value={p.slug} className="bg-navy-deep">
+              {p.title}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="apply-message" className={labelCls}>
+          Your goals (optional)
+        </label>
+        <textarea
+          id="apply-message"
+          name="message"
+          rows={4}
+          placeholder="Tell us about your goals (optional)"
+          className={inputCls}
+        />
+      </div>
       {status === "error" && (
-        <p className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-300">{error}</p>
+        <p
+          role="alert"
+          className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-300"
+        >
+          {error}
+        </p>
       )}
       <button
         type="submit"

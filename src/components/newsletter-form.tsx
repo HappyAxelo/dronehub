@@ -31,7 +31,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} className="w-full">
-      <div className="glass-dark flex items-center gap-2 rounded-full p-2">
+      <div className="glass-dark flex items-center gap-2 rounded-full p-2 focus-within:ring-2 focus-within:ring-deepblue-400">
         <input
           type="email"
           value={email}
@@ -41,7 +41,7 @@ export function NewsletterForm() {
           }}
           placeholder="you@university.edu"
           aria-label="Email address"
-          className="flex-1 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none"
+          className="flex-1 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none"
         />
         <motion.button
           type="submit"
@@ -63,10 +63,10 @@ export function NewsletterForm() {
         </motion.button>
       </div>
       {status === "error" && (
-        <p className="mt-2 pl-4 text-xs text-red-400">{errorMsg}</p>
+        <p role="alert" className="mt-2 pl-4 text-xs text-red-300">{errorMsg}</p>
       )}
       {status === "done" && (
-        <p className="mt-2 pl-4 text-xs text-deepblue-300">
+        <p role="status" className="mt-2 pl-4 text-xs text-deepblue-300">
           You&apos;re in. Watch your inbox for the next mission log.
         </p>
       )}

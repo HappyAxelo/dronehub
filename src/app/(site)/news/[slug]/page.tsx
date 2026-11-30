@@ -70,7 +70,7 @@ export default async function NewsDetailPage({
           <h1 className="max-w-4xl font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl text-balance">
             {post.title}
           </h1>
-          <time className="mt-6 block text-sm text-slate-400">
+          <time className="mt-6 block text-sm text-slate-500 dark:text-slate-400">
             {formatDate(post.publishedAt)}
           </time>
         </div>

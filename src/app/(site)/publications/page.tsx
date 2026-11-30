@@ -33,7 +33,7 @@ export default async function PublicationsPage() {
               <p className="text-lg font-medium text-slate-600 dark:text-slate-300">
                 Publications are being catalogued.
               </p>
-              <p className="mt-2 text-sm text-slate-400">Check back soon.</p>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Check back soon.</p>
             </div>
           ) : (
             <PublicationsBrowser items={items} />
